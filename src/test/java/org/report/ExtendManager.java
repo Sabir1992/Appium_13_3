@@ -20,6 +20,9 @@ public class ExtendManager {
 
     public static ExtentReports getInstance() {
 
+
+        //testGit
+
         if (extent != null) return extent;
         try {
             Path reportsDir = Path.of(System.getProperty("user.dir"), "report");
