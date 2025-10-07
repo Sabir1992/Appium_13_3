@@ -19,25 +19,15 @@ public class ExtendManager {
     private static String reportPath;
 
     public static ExtentReports getInstance() {
-
-
-
-
         if (extent != null) return extent;
         try {
             Path reportsDir = Path.of(System.getProperty("user.dir"), "report");
             Files.createDirectories(reportsDir);
-
             System.out.println("Working directory: " + System.getProperty("user.dir"));
             System.out.println("Creating reports folder at: " + reportsDir.toAbsolutePath());
-
             String ts = new SimpleDateFormat("yyyy-MM-dd__HH-mm-ss").format(new Date());
             reportPath = reportsDir.resolve("AutomationExtendReport_" + ts + ".html").toString();
-
             ExtentSparkReporter spark = new ExtentSparkReporter(reportPath);
-
-
-
             extent = new ExtentReports();
             extent.attachReporter(spark);
             extent.setSystemInfo("Environment", "Production");
