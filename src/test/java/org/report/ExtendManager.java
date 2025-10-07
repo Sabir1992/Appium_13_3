@@ -21,7 +21,7 @@ public class ExtendManager {
     public static ExtentReports getInstance() {
 
 
-        //testRemove
+
 
         if (extent != null) return extent;
         try {
