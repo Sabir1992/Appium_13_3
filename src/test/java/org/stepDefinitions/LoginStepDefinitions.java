@@ -41,7 +41,6 @@ public class LoginStepDefinitions {
     @When("User inputs credentials")
     public void user_inputs_credentials() throws InterruptedException {
         try{
-            Assert.fail();
             loginPage.enterPasscode("9944");
             homePage.swipeToConfirmButtonDown2(500, 1500, 600);
             homePage.swipeToConfirmButtonDown(900, 1300, 1300,300);
