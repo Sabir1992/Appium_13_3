@@ -3,6 +3,7 @@ package org.report;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import io.cucumber.java.*;
+import org.config.AppiumServerManager;
 
 public class ReportHooks {
 
@@ -11,6 +12,7 @@ public class ReportHooks {
 
     @BeforeAll
     public static void beforeAll() {
+        AppiumServerManager.start();
         extend = ExtendManager.getInstance();
         System.out.println("✅ ExtentReports initialized!");
     }
@@ -27,6 +29,7 @@ public class ReportHooks {
 
     @After
     public void afterScenario(Scenario scenario) {
+
         ExtentTest test = current.get();
         if (test != null) {
             if (scenario.isFailed()) {
@@ -41,6 +44,7 @@ public class ReportHooks {
 
     @AfterAll
     public static void afterAll() {
+        AppiumServerManager.stop();
         if (extend != null) {
             try {
                 extend.flush();
